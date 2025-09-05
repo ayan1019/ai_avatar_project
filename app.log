@@ -1,0 +1,54 @@
+2025-08-23 16:43:00,338 - WARNING - /Users/ayan/.pyenv/versions/3.11.9/envs/avatar-env-311/lib/python3.11/site-packages/streamlit/watcher/local_sources_watcher.py:210: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  lambda m: list(m.__path__._path),
+
+2025-08-23 16:45:57,185 - WARNING - /Users/ayan/.pyenv/versions/3.11.9/envs/avatar-env-311/lib/python3.11/site-packages/streamlit/watcher/local_sources_watcher.py:210: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  lambda m: list(m.__path__._path),
+
+2025-08-24 20:32:16,276 - WARNING - /Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/streamlit/watcher/local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")
+
+2025-08-24 20:34:39,296 - WARNING - /Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/streamlit/watcher/local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")
+
+2025-08-27 01:23:19,980 - WARNING - /Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/streamlit/watcher/local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")
+
+2025-08-27 01:23:40,544 - INFO - File saved to uploads/test.mp4
+2025-08-27 01:23:40,545 - INFO - Extracting audio from uploads/test.mp4
+2025-08-27 01:23:40,852 - INFO - Audio saved at outputs/extracted_audio.wav
+2025-08-27 01:24:04,597 - ERROR - Failed to extract audio: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL TTS.tts.configs.xtts_config.XttsConfig was not an allowed global by default. Please use `torch.serialization.add_safe_globals([TTS.tts.configs.xtts_config.XttsConfig])` or the `torch.serialization.safe_globals([TTS.tts.configs.xtts_config.XttsConfig])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+Traceback (most recent call last):
+  File "/Users/ayan/avatar_project/app.py", line 29, in <module>
+    cloned_audio_path = clone_voice(audio_path)
+  File "/Users/ayan/avatar_project/modules/voice_clone.py", line 9, in clone_voice
+    tts = TTS("tts_models/multilingual/multi-dataset/xtts_v2")
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/api.py", line 74, in __init__
+    self.load_tts_model_by_name(model_name, gpu)
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/api.py", line 177, in load_tts_model_by_name
+    self.synthesizer = Synthesizer(
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/utils/synthesizer.py", line 109, in __init__
+    self._load_tts_from_dir(model_dir, use_cuda)
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/utils/synthesizer.py", line 164, in _load_tts_from_dir
+    self.tts_model.load_checkpoint(config, checkpoint_dir=model_dir, eval=True)
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/tts/models/xtts.py", line 771, in load_checkpoint
+    checkpoint = self.get_compatible_checkpoint_state_dict(model_path)
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/tts/models/xtts.py", line 714, in get_compatible_checkpoint_state_dict
+    checkpoint = load_fsspec(model_path, map_location=torch.device("cpu"))["model"]
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/TTS/utils/io.py", line 54, in load_fsspec
+    return torch.load(f, map_location=map_location, **kwargs)
+  File "/Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/torch/serialization.py", line 1529, in load
+    raise pickle.UnpicklingError(_get_wo_message(str(e))) from None
+_pickle.UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, [1mdo those steps only if you trust the source of the checkpoint[0m. 
+	(1) In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source.
+	(2) Alternatively, to load with `weights_only=True` please check the recommended steps in the following error message.
+	WeightsUnpickler error: Unsupported global: GLOBAL TTS.tts.configs.xtts_config.XttsConfig was not an allowed global by default. Please use `torch.serialization.add_safe_globals([TTS.tts.configs.xtts_config.XttsConfig])` or the `torch.serialization.safe_globals([TTS.tts.configs.xtts_config.XttsConfig])` context manager to allowlist this global if you trust this class/function.
+
+Check the documentation of torch.load to learn more about types accepted by default with weights_only https://pytorch.org/docs/stable/generated/torch.load.html.
+2025-08-27 01:24:05,247 - WARNING - /Users/ayan/.pyenv/versions/3.10.13/envs/avatar-env/lib/python3.10/site-packages/streamlit/watcher/local_sources_watcher.py:255: UserWarning: Torchaudio's I/O functions now support per-call backend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the underlying implementation directly.
+  if hasattr(m, "__path__")
+
