@@ -2,7 +2,7 @@ import librosa
 import soundfile as sf
 import os
 import logging
-
+import traceback
 def preprocess_audio(audio_path: str, output_dir="outputs") -> str:
     try:
         os.makedirs(output_dir, exist_ok=True)
@@ -16,5 +16,6 @@ def preprocess_audio(audio_path: str, output_dir="outputs") -> str:
         return cleaned_audio_path
 
     except Exception as e:
-        logging.exception(f"Failed to preprocess audio: {e}")
-        raise
+        tb = traceback.format_exc()
+        error_message = f"❌ Error occurred: {e}\n{tb}"
+        logging.error(error_message)

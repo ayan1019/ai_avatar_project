@@ -1,5 +1,6 @@
 import os
 import logging
+import traceback
 
 def save_uploaded_file(uploaded_file, folder="uploads") -> str:
     try:
@@ -13,5 +14,6 @@ def save_uploaded_file(uploaded_file, folder="uploads") -> str:
         return file_path
 
     except Exception as e:
-        logging.exception(f"Failed to save uploaded file: {e}")
-        raise
+        tb = traceback.format_exc()
+        error_message = f"❌ Error occurred: {e}\n{tb}"
+        logging.error(error_message)

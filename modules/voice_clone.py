@@ -6,6 +6,7 @@ import pkgutil
 import importlib
 import TTS  # root package
 from TTS.api import TTS as CoquiTTS
+import traceback
 
 logging.basicConfig(level=logging.INFO, force=True)
 
@@ -16,7 +17,6 @@ def allowlist_all_tts_classes():
         try:
             module = importlib.import_module(module_name)
             for _, obj in inspect.getmembers(module, inspect.isclass):
-                # Avoid stdlib/torch classes, only keep TTS-related
                 if obj.__module__.startswith("TTS"):
                     safe_classes.append(obj)
         except Exception:
@@ -29,10 +29,9 @@ def allowlist_all_tts_classes():
 allowlist_all_tts_classes()
 # -------------------------------------------------------
 
-def clone_voice(audio_path: str, output_dir="outputs") -> str:
+def clone_voice(audio_path: str, output_path="outputs/cloned_voice.wav") -> str:
     try:
-        os.makedirs(output_dir, exist_ok=True)
-        cloned_audio_path = os.path.join(output_dir, "cloned_voice.wav")
+        os.makedirs(os.path.dirname(output_path), exist_ok=True) 
 
         logging.info(f"Cloning voice using reference audio {audio_path}")
 
@@ -43,13 +42,15 @@ def clone_voice(audio_path: str, output_dir="outputs") -> str:
         tts.tts_to_file(
             text="Hello! This is your cloned voice speaking.",
             speaker_wav=audio_path,
-            file_path=cloned_audio_path,
+            file_path=output_path,
             language="en",
         )
 
-        logging.info(f"Cloned voice saved at {cloned_audio_path}")
-        return cloned_audio_path
+        logging.info(f"Cloned voice saved at {output_path}")
+        return output_path
 
     except Exception as e:
-        logging.exception("Voice cloning failed")
-        raise
+        tb = traceback.format_exc()
+        error_message = f"❌ Error occurred in clone_voice: {e}\n{tb}"
+        logging.error(error_message)
+        return None

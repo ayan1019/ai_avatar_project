@@ -1,0 +1,65 @@
+# -----------------------
+# Python
+# -----------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+.sadtalker_env/
+avatar-env/
+sadtalker/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# -----------------------
+# Streamlit
+# -----------------------
+.streamlit/
+app.log
+
+# -----------------------
+# Project outputs
+# -----------------------
+outputs/
+uploads/
+SadTalker/avatar_result/
+
+# -----------------------
+# OS / Editor junk
+# -----------------------
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# -----------------------
+# Dependencies
+# -----------------------
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# -----------------------
+# Logs & Reports
+# -----------------------
+*.out
+*.err
+*.log
+*.txt
+*.csv
+
+# -----------------------
+# Configs / Secrets
+# -----------------------
+.env
+*.key
+*.json
